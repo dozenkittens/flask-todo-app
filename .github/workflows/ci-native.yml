@@ -1,0 +1,35 @@
+name: CI Native
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Initialize SQLite database
+        run: |
+          python -c "from app import db; db.create_all()"
+
+      - name: Start Flask server
+        run: |
+          python app.py &
+          sleep 3
+
+      - name: Smoke test Flask server
+        run: |
+          curl -f http://127.0.0.1:5000/ || exit 1
