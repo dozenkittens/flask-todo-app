@@ -19,13 +19,12 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install Flask==0.12.5 Werkzeug==0.16.1 Jinja2==2.11.3 MarkupSafe==1.1.1 itsdangerous==0.24 click==5.1
           pip install -r requirements.txt
 
       - name: Initialize SQLite database
         run: |
           cd application
-          python -c "from extensions import db; db.create_all()"
+          python -c "import sqlite3; sqlite3.connect('todo.sqlite').close()"
 
       - name: Start Flask server
         run: |
