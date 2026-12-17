@@ -23,11 +23,11 @@ jobs:
 
       - name: Initialize SQLite database
         run: |
-          python -c "import sys; sys.path.insert(0, '$GITHUB_WORKSPACE'); from app import db; db.create_all()"
+          python manage.py init-db
 
       - name: Start Flask server
         run: |
-          python app.py &
+          python manage.py run &
           sleep 3
 
       - name: Smoke test Flask server
