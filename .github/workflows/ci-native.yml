@@ -22,6 +22,8 @@ jobs:
           pip install -r requirements.txt
 
       - name: Initialize SQLite database
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           python -c "from app import db; db.create_all()"
 
