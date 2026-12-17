@@ -29,8 +29,9 @@ jobs:
       - name: Start Flask server
         run: |
           cd application
-          python app.py &
-          sleep 3
+          nohup python app.py > /tmp/flask.log 2>&1 &
+          sleep 10
+          cat /tmp/flask.log
 
       - name: Smoke test Flask server
         run: |
