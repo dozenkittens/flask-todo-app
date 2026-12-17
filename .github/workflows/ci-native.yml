@@ -23,11 +23,13 @@ jobs:
 
       - name: Initialize SQLite database
         run: |
-          python manage.py init-db
+          cd application
+          python -c "from extensions import db; db.create_all()"
 
       - name: Start Flask server
         run: |
-          python manage.py run &
+          cd application
+          python app.py &
           sleep 3
 
       - name: Smoke test Flask server
