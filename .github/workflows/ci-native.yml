@@ -23,9 +23,7 @@ jobs:
 
       - name: Initialize SQLite database
         run: |
-          cd $GITHUB_WORKSPACE
-          export PYTHONPATH=$PYTHONPATH:.
-          python -c "from app import db; db.create_all()"
+          python -c "import sys; sys.path.insert(0, '$GITHUB_WORKSPACE'); from app import db; db.create_all()"
 
       - name: Start Flask server
         run: |
